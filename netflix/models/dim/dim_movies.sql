@@ -1,0 +1,10 @@
+WITH src_movies AS (
+    SELECT * FROM {{ ref('src_movies') }}
+)
+
+SELECT 
+    movie_id,
+    initcap(TRIM(TITLE)) AS movie_title,
+    SPLIT(genres, '|') AS genre_list,
+    genres
+FROM src_movies

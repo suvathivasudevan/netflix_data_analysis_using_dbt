@@ -1,0 +1,19 @@
+models:
+  - name: dim_movies
+    description: "This table contains the details of movies in the dataset."
+    columns:
+      - name: movie_id
+        description: "Unique identifier for each movie."
+        tests:
+          - unique
+          - not_null
+      - name: title
+        description: "Title of the movie."
+        tests:
+          - not_null
+      - name: genres
+        description: "Genres associated with the movie, separated by '|'."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Action', 'Adventure', 'Animation', 'Children', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Fantasy', 'Film-Noir', 'Horror', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Thriller', 'War', 'Western']
